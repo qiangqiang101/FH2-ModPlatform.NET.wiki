@@ -41,6 +41,22 @@ The platform can't remove things a mod added, so:
 
 The old copy stays in memory until the game closes, so reloading is for development, not for players.
 
+### Mods that can't be reloaded
+
+Some mods change the game as it loads: what they did is in the game's data and in the old copy's memory, and a fresh copy can't pick it up. Such a mod says so, and a reload (A on the Hosted .NET mods page, the reload key, `reload`, auto-reload) then leaves it running, with a line in the log saying a restart is needed for the new build:
+
+```csharp
+public override bool Reloadable => false;
+```
+
+```vb
+Public Overrides ReadOnly Property Reloadable As Boolean
+    Get
+        Return False
+    End Get
+End Property
+```
+
 ## The console
 
 Press **`~`** (the key left of 1) to open or close it. It shows `platform.log` as it's written, with failures in red and warnings in yellow. It also has a prompt:

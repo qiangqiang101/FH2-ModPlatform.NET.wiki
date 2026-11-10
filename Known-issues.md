@@ -1,4 +1,4 @@
-0.9.0 is a preview. These are known so far. Found something else? [Open an issue](https://github.com/qiangqiang101/FH2-ModPlatform.NET/issues) with your `platform.log`.
+0.10.0 is a preview. These are known so far. Found something else? [Open an issue](https://github.com/qiangqiang101/FH2-ModPlatform.NET/issues) with your `platform.log`.
 
 ## Not tested much in the game yet
 

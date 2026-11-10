@@ -38,7 +38,7 @@ Replace `MyFirstMod.vbproj` with:
     <FH2ModsDir>D:\Games\Azimuth\fh2-mods</FH2ModsDir>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="FH2ModPlatform" Version="0.9.0" />
+    <PackageReference Include="FH2ModPlatform" Version="0.10.0" />
   </ItemGroup>
 </Project>
 ```

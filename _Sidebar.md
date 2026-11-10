@@ -13,6 +13,7 @@
 - [Hosted or NativeAOT?](Hosted-or-NativeAOT)
 - [Threads](Threads)
 - [Reloading and debugging](Reloading-and-debugging)
+- [Reading game memory safely](GameCode)
 
 **The FH2 classes**
 - [Game](Game)
@@ -24,6 +25,7 @@
 - [Camera](Camera)
 - [Audio](Audio)
 - [ANNA](ANNA)
+- [Skills](Skills)
 - [DebugOverlay](DebugOverlay)
 - [Controller](Controller)
 - [GameInput](GameInput)

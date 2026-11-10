@@ -6,7 +6,7 @@ AddHandler Game.Tick, Sub() If Player.Car?.SpeedKmh > 300 Then UI.Notify("Slow d
 If World.Waypoint IsNot Nothing Then Player.TeleportTo(World.Waypoint.Value)
 ```
 
-> **0.9.0 is a preview.** The API can still change before 1.0, and some classes haven't been tested much in the game yet. See [Known issues](Known-issues).
+> **0.10.0 is a preview.** The API can still change before 1.0, and some classes haven't been tested much in the game yet. See [Known issues](Known-issues).
 
 ## Where to start
 

@@ -32,9 +32,10 @@ End Sub
 
 ### Notes
 - Notifications show one at a time, about 5 seconds apart.
-- They only show while the HUD is up, which means while you're driving. A notification that can't show within 2 minutes is dropped.
+- They only show while you're driving. One you send during a loading screen, a menu or an event's intro waits until you're on the road again; one that can't show within 2 minutes is dropped. (A teleport rebuilds the HUD, so "Teleported!" shows a few seconds after you land.)
 - Up to 8 notifications wait in line. If you add more, the oldest waiting one is dropped.
-- The HUD font is ASCII only. Other characters show as `?`.
+- Any language shows, as long as the HUD's font for the game's language has the characters: Chinese text with the game in Chinese, say. (Before 0.10.0, anything outside ASCII showed as `?`.)
+- `platform.log` says when a notification shows, waits for the HUD, or is dropped (lines starting `UI.Notify:`).
 - About 100 characters fit on a line. Longer text is cut and ends with `...`.
 - On a game build the SDK doesn't support, nothing shows and `IsReady` stays false. `platform.log` says why.
 
