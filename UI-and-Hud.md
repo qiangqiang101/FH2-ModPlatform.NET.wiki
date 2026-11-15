@@ -86,7 +86,7 @@ End Sub
 | `IsSpeedometerShown` (property, `bool`) | True while the speedometer is up: you're driving with the HUD showing. False in a menu, the garage, a car meet lobby, a race intro, a rewind or photo mode. |
 | `SetGaugeItem(int index, float x, float y)` (method) | Sets RPM gauge item `index` to `x` (its `XPos`) and `y` (its `YPos`), for the speedometer XAML to show. Items 16 to 20 are free for your own use. ⚠️ Not tested much in the game yet. |
 | `ClearGaugeItems()` (method) | Stops setting the gauge items. They keep their last values until the game sets them. |
-| `HideAll` (property, get/set, `bool`) | Hides all of the game's UI (the HUD, the map, menus) for screenshots or a cinematic camera. It comes back by itself when the pause menu opens, so the player is never stuck in a menu they can't see. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `HideAll` (property, get/set, `bool`) | Hides all of the game's UI (the HUD, the map, menus) for screenshots or a cinematic camera. It comes back by itself when the pause menu opens, so the player is never stuck in a menu they can't see. *New in 0.12.0.* |
 
 ### Notes
 - `SetGaugeItem` takes an index from 0 to 20. Any other index throws `ArgumentOutOfRangeException`.

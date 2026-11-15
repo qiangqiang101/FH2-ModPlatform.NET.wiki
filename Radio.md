@@ -2,7 +2,7 @@
 
 The game's car radio: what's playing, and changing the station as the D-pad does.
 
-*New in 0.12.0.* ⚠️ Not tested in the game yet.
+*New in 0.12.0.*
 
 **Thread:** `Station`, `Song` and `Artist` from any thread; `Next` and `Previous` on the game's thread; `Changed` is raised on the game's thread.
 

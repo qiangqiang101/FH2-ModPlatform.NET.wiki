@@ -67,7 +67,12 @@ Press **`~`** (the key left of 1) to open or close it. It shows `platform.log` a
 | `MyMod speed` | run your mod's `speed` command |
 | `reload MyMod` | reload a hosted mod |
 | `mods` | list the hosted mods |
+| `log off` | hide the log: only what you type and the replies show |
+| `log MyMod` | show only the log lines with that text (your mod's, say) |
+| `log on` | show the whole log again |
 | `cls`, `help` | clear the screen, show help |
+
+The console remembers what `log` was set to, in `FH2Console.ini` beside it. *`log` is new in 0.12.0.*
 
 The console is a separate program (`fh2-mods\dotnet\FH2Console.exe`), so closing it can't close the game.
 

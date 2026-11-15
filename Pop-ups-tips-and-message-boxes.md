@@ -30,7 +30,7 @@ ShowPopup(New PopupOptions("Lap record") With {.Text = "1:02.481 at Castelletto"
 |---|---|
 | `Title` | Shown in capitals; 28 characters. Pass sentence case. |
 | `Text` | The line under it; 45 characters. |
-| `Key` | A new pop-up with the same key replaces your waiting one (a score that keeps changing, say). |
+| `Key` | Up to 32 letters, digits and `_`. A new pop-up with the same key replaces your waiting one (a score that keeps changing, say). |
 | `Icon` | One of the game's nine pictures (`PopupIcon.Trophy`, `Photo`, `Payout`...), or none. |
 | `Sound` | A `UiSound` as it appears. None by default, as the game's own. |
 | `Urgent` | Something the player must act on: first in the queue. Two a session; later ones are normal. |
@@ -49,7 +49,7 @@ ShowPopup(New PopupOptions("Lap record") With {.Text = "1:02.481 at Castelletto"
 A hint with a button in it, shown once rather than every session: a pop-up with your mod's name as its title, after a while of driving.
 
 ```csharp
-ShowTip(new TipOptions("tip.boost", "Press {button} for a boost") { Button = Prompt.ForHotkey("Boost") });
+ShowTip(new TipOptions("tip_boost", "Press {button} for a boost") { Button = Prompt.ForHotkey("Boost") });
 ```
 
 | Member | What it does |
@@ -58,7 +58,7 @@ ShowTip(new TipOptions("tip.boost", "Press {button} for a boost") { Button = Pro
 | `TipSeen(string key)` → `bool` | True once it has been seen, in any session. |
 | `SetTipSeen(string key, bool seen = true)` | Marks it seen (and drops it if it's waiting), or not seen, to show it again. |
 
-`TipOptions`: `Key` (the seen key), `Text` (with `{button}`; 45 characters in all), `Button` (a `Prompt`), `DelaySeconds` (of driving before it shows; default 60), `UntilDone` (seen only when you call `SetTipSeen`, once the player has done it), `MaxSessions` (with `UntilDone`: shown in at most this many sessions).
+`TipOptions`: `Key` (the seen key: up to 32 letters, digits and `_`, so `tip_boost`, not `tip.boost`), `Text` (with `{button}`; 45 characters in all), `Button` (a `Prompt`), `DelaySeconds` (of driving before it shows; default 60), `UntilDone` (seen only when you call `SetTipSeen`, once the player has done it), `MaxSessions` (with `UntilDone`: shown in at most this many sessions).
 
 - The button is written as the player last pressed: (A) on a pad, [SPACE] on the keyboard.
 - At least 3 minutes after any other mod's tip. Which tips were seen is kept in `fh2-mods\platform-seen.txt`.

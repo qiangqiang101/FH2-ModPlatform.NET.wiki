@@ -90,8 +90,8 @@ End Class
 | `Run(Action action)` | Runs `action` on the game's thread at the next frame. If you call it from inside a `Tick`, `Run`, `Rewound` or `CarRelocated` handler, it runs straight away. |
 | `RunAsync<T>(Func<T> func)` → `Task<T>` | Runs `func` on the game's thread and gives you its result. If `func` throws, the task fails with that exception. Never await it from the game's thread. |
 | `RunAsync(Action action)` → `Task` | The same, for code that returns nothing. |
-| `ClearRewind()` | Forgets the rewind buffer: the player can't rewind to before now. Game thread only. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `IsFeatureUnlocked(string name)` → `bool` | True if your campaign has unlocked `name`, by the game's own names: "xbox_music", "multiplayer", "festival", "map"... Game thread only. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `ClearRewind()` | Forgets the rewind buffer: the player can't rewind to before now. Game thread only. *New in 0.12.0.* |
+| `IsFeatureUnlocked(string name)` → `bool` | True if your campaign has unlocked `name`, by the game's own names: "xbox_music", "multiplayer", "festival", "map"... Game thread only. *New in 0.12.0.* |
 
 ### Events
 
@@ -101,8 +101,8 @@ End Class
 | `PhysicsStep` (event, `Action<Vehicle, float>`) | Every car's physics step (yours, Drivatars', traffic), on the game's physics thread. You get the car and the step's length in seconds. This is where to push a car: set `Vehicle.Velocity` here. |
 | `Rewound` (event, `Action<long>`) | You rewound: your car is back where it was at the moment given (an `Environment.TickCount64` value), so undo what happened since. On the game's thread, when the car drives on. ⚠️ Not tested much in the game yet. |
 | `CarRelocated` (event, `Action`) | Your car was put somewhere new: a race started, you quit one, changed car or fast travelled. On the game's thread, when the car drives on. ⚠️ Not tested much in the game yet. |
-| `PauseOpened` (event, `Action`) | The pause menu is opening. On the game's thread. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `EventStarted` (event, `Action`) | An event (a race, a showcase, a bucket list) is starting. On the game's thread. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `PauseOpened` (event, `Action`) | The pause menu is opening. On the game's thread. *New in 0.12.0.* |
+| `EventStarted` (event, `Action`) | An event (a race, a showcase, a bucket list) is starting. On the game's thread. *New in 0.12.0.* |
 
 ## Notes
 - `Tick` only fires while you drive. Nothing ticks on the title screen or while the game is paused.

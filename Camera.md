@@ -35,14 +35,14 @@ End Sub
 |---|---|
 | `Shake` (property, `float`, get/set) | How hard the camera shakes. 0 is still, 1 is a good rumble (peaks at about half a degree), more for more. ⚠️ Not tested much in the game yet. |
 | `IsReady` (property, `bool`) | True if the camera can be shaken (the game's code is as expected). |
-| `Kind` (property, `CameraKind`, get) | Which camera is showing the game: `Chase`, `ChaseNear`, `ChaseFar`, `Driver`, `Hood`, `Bumper`, `Free`, `Animated`, `Replay`, or `Unknown` (a menu, a cutscene). Game thread only. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `Position` (property, `Vector3?`, get) | Where the camera is, in world coordinates; null if it isn't known. Game thread only. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `Forward` (property, `Vector3?`, get) | Which way the driving camera looks, from the last frame drawn with one. Any thread. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `FovScale` (property, `float`, get/set) | The driving cameras' field of view as a multiple of the game's: 1.1 is 10% wider. 0.3 to 3. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `ViewUpdated` (event, `Action<CameraView>`) | Each time a driving camera works out its view, on the thread the game draws from: change the `CameraView` (`Right`, `Up`, `Forward`, `Translation`) to move or turn the camera. Keep it short. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `Group` (property, `int`, get/set) | The director's camera mode, as the game numbers it (13 is the replay's cameras); -1 if it isn't known. Setting it switches, as the camera button does. Game thread only. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `ShowReplayShot(byte label)` → `bool` | Switches to the replay's shot `label` around the car (17 and 19 are slow orbits), as ANNA's cinematic camera does. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
-| `Flash()` → `bool` | The game's white flash between cameras. False while one is on. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Kind` (property, `CameraKind`, get) | Which camera is showing the game: `Chase`, `ChaseNear`, `ChaseFar`, `Driver`, `Hood`, `Bumper`, `Free`, `Animated`, `Replay`, or `Unknown` (a menu, a cutscene). Game thread only. *New in 0.12.0.* |
+| `Position` (property, `Vector3?`, get) | Where the camera is, in world coordinates; null if it isn't known. Game thread only. *New in 0.12.0.* |
+| `Forward` (property, `Vector3?`, get) | Which way the driving camera looks, from the last frame drawn with one. Any thread. *New in 0.12.0.* |
+| `FovScale` (property, `float`, get/set) | The driving cameras' field of view as a multiple of the game's: 1.1 is 10% wider. 0.3 to 3. *New in 0.12.0.* |
+| `ViewUpdated` (event, `Action<CameraView>`) | Each time a driving camera works out its view, on the thread the game draws from: change the `CameraView` (`Right`, `Up`, `Forward`, `Translation`) to move or turn the camera. Keep it short. *New in 0.12.0.* |
+| `Group` (property, `int`, get/set) | The director's camera mode, as the game numbers it (13 is the replay's cameras); -1 if it isn't known. Setting it switches, as the camera button does. Game thread only. *New in 0.12.0.* |
+| `ShowReplayShot(byte label)` → `bool` | Switches to the replay's shot `label` around the car (17 and 19 are slow orbits), as ANNA's cinematic camera does. *New in 0.12.0.* |
+| `Flash()` → `bool` | The game's white flash between cameras. False while one is on. *New in 0.12.0.* |
 
 ## Notes
 - The shake works in the driver, hood, bumper and chase views. Other views don't shake.
