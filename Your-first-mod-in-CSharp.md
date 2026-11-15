@@ -41,7 +41,7 @@ Replace `MyFirstMod.csproj` with:
     <FH2ModsDir>D:\Games\Azimuth\fh2-mods</FH2ModsDir>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="FH2ModPlatform" Version="0.10.0" />
+    <PackageReference Include="FH2ModPlatform" Version="0.12.0" />
   </ItemGroup>
 </Project>
 ```

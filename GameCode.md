@@ -22,6 +22,7 @@ Data the game hands you in a hook (its arguments, the object it's working on) is
 | `GameCode.ReadSingleSafe(nint address, int offset = 0)` | A `Single`, or 0. |
 | `GameCode.IsReadable(nint address, int size = 8)` | True if that much memory is there right now. |
 | `GameCode.ReadStdString(nint address)` | The text of one of the game's `std::string`s, or "" if it isn't readable. |
+| `GameCode.NewStdString(string text)` → `nint` | A new `std::string` in the game's layout, for a game function that takes `const std::string*`. Never freed (the game may keep it): make one per name and keep it. *New in 0.12.0.* |
 
 ```csharp
 nint car = ...;   // remembered from an earlier frame: may be gone now
@@ -57,6 +58,15 @@ if (!GameCode.MatchesBuild(b + 0x384C00, GameCode.Hex("48 8B C4 55 56 57 41 54 4
     Log("not the game build this mod was made for; off");
     return;
 }
+```
+
+## Hooks and patches start switched off
+
+`HookFunction`, `HookPointer`, `HookInstruction` and `PatchBytes` only get the change ready, and `platform.log` says "hooked". Nothing happens in the game until you call `EnableHooks()`: for all your hooks at once, or `EnableHooks(hook)` for one. Make them all, check that none came back `null`, then switch them on together:
+
+```vb
+Dim h = PatchBytes("my limit", b + &H2E7809, newBytes, oldBytes)
+If h IsNot Nothing AndAlso EnableHooks() Then Log("on")
 ```
 
 ## See also

@@ -72,6 +72,10 @@ Your cars: give one, and make one your current car, the way the game's own gift 
 | `Add(int carId, int colour = 0)` → `int` | The same, by car id. ⚠️ Not tested much in the game yet. |
 | `SetCurrent(int garageId)` | Makes the car with `garageId` your current car, as Pause > My Cars does. |
 | `Give(CarInfo car, int colour = 0)` → `int` | Adds `car` and makes it your current car. Returns its garage id, or 0. |
+| `Count` (property, get, `int`) | How many cars are in your garage: the number the game compares with its limit (550) before it adds one. *New in 0.11.0.* |
+| `IsFull` (property, get, `bool`) | True when the game won't add another car. The game's own check, so it follows a mod that changes the limit. *New in 0.11.0.* |
+| `SetCapacity(int cars)` | Makes the garage hold `cars` (550 to 100,000) instead of the game's 550: the game's own check, adding a car and the menus. Call it once, from `OnInit`. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Capacity` (property, get, `int`) | How many cars the garage holds now. `GameCapacity` is the game's own, 550. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
 
 ## Profile
 

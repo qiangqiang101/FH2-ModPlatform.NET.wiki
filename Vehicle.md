@@ -69,7 +69,16 @@ End Sub
 | `BrakePedal` (property, get, `float`) | The brake as the car has it this frame, 0 to 1. |
 | `Steering` (property, get, `float`) | The steering as the car has it this frame, -1 to 1. |
 | `Handbrake` (property, get, `float`) | The handbrake as the car has it this frame, 0 to 1. |
-| `HeadlightsOn` (property, get/set, `bool`) | The headlights. Setting them turns the game's automatic lights off for this car, as ANNA does. |
+| `HeadlightsOn` (property, get/set, `bool`) | The headlights, on or off now (the game's own choice while they're automatic). Setting them takes them over from the game's automatic lights for this car, as ANNA does, until you set `HeadlightsAutomatic` back. |
+| `HeadlightsAutomatic` (property, get/set, `bool`) | True while the game picks the headlights (at dusk, in tunnels). Set it to true to give them back to the game. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Indicators` (property, get/set, `Indicators`) | The indicators: `Left`, `Right`, `Hazards` or `Off`. Ones you set stay on until you set `Off` (the game would reset them now and then). *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `AiDriving` (property, get/set, `bool`) | True while the game's AI drives the car. Set it on to hand your car to the AI driver, as ANNA's autodrive does: it drives the route the game is following (an event's, a race's, a road trip's). In free roam a GPS route needs the sat-nav's tracking started too, which this doesn't do yet. Set it off to take the car back. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Animations` (property, get, `IReadOnlyList<string>`) | The car's animation events, the names `PlayAnimation` takes: "roof:open", "doorLF:toggle", "hood:close"... *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Clutch` (property, get, `float`) | The clutch pedal, 0 (out) to 1 (in). *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `RedlineRpm` (property, get, `float`) | Where the red zone starts on the rev counter, in rpm. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `LimiterRpm` (property, get, `float`) | The rev limiter, in rpm. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Boost` (property, get, `float`) | The turbo's boost, as the game keeps it (0 without a turbo or off boost). Its unit isn't known for sure. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `MediaName` (property, get, `string`) | The car's name in the game's files ("ALF_8C_08"). Any thread. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
 | `ExhaustFlames` (property, get/set, `bool`) | Flames out of the exhausts, a burst every 40 ms, until you set it back to false (or the car leaves the world). The game's own backfire effect, from the car's real exhaust tips. Works on any car. On cars other than yours: ⚠️ Not tested much in the game yet. |
 | `Handle` (property, get, `nint`) | The game's own handle for the car, for advanced code of your own. |
 
@@ -83,6 +92,11 @@ End Sub
 | `DistanceTo(Vehicle other)` → `float` | Straight-line distance to another car, in metres. |
 | `Equals(Vehicle? other)` → `bool` | True if both are the same car. `Equals(object?)` and `GetHashCode()` match it, so you can use cars as dictionary keys within a frame. |
 | `ToString()` → `string` | The kind and short name of the car, for logs. |
+| `PlayAnimation(string name)` → `bool` | Plays the car's animation event `name` ("roof:open"), as ForzaVista does: the part moves, wherever the camera is. False if the car has no such event. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `HasAnimation(string name)` → `bool` | True if the car has the animation event `name`. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `HasPart(CarPart part)` → `bool` | True if the car has `part` to animate (a roof, pop-up lights...). *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `OpenPart(CarPart part)`, `ClosePart(CarPart part)`, `TogglePart(CarPart part)` → `bool` | Opens, closes or toggles `part`. False if the car hasn't got it. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
+| `Vehicle.FromHandle(nint handle)` → `Vehicle?` (static) | The car at `handle` (a ForzaCar* your own hook got), or null if it isn't a car in the world now. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
 
 ## VehicleKind
 
@@ -94,6 +108,14 @@ Who's driving a car. Used by `Vehicle.Kind` and `World.GetNearestVehicle`.
 | `Drivatar` (1) | A Drivatar's car. |
 | `Traffic` (2) | A traffic car. |
 | `Other` (3) | Anything else. |
+
+## Indicators
+
+`Off`, `Left`, `Right`, `Hazards`: for `Vehicle.Indicators`.
+
+## CarPart
+
+What `OpenPart`, `ClosePart` and `TogglePart` move: `Roof`, `Hood`, `Trunk`, `DoorFrontLeft`, `DoorFrontRight`, `DoorRearLeft`, `DoorRearRight`, `Storage`, `StorageMiddle`, `PopUpLights` (both sides together), `ActiveAero`. A part only moves on a car that has it.
 
 ## CarInfo
 

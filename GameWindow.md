@@ -67,6 +67,7 @@ End Class
 | `IsCursorInside` (property, `bool`) | True when the window is in front and the cursor is over its picture. |
 | `ShowCursor` (property, `Func<bool?>?`, get/set) | Whether the cursor shows over the game. Your function is asked each time Windows asks the window (on every mouse move, and after `UpdateCursor`). Return true to show it, false to hide it, or null to leave it to the game. Set the property to null to leave it to the game always. |
 | `SuppressAltMenu` (property, `bool`, get/set) | True: a tap of Alt doesn't open the window's system menu, which stalls the game. For mods with Alt on a key. |
+| `KeepRunningUnfocused` (property, get/set, `bool`) | Keeps the game running, and the controller working, while its window isn't in front (alt-tab, a second screen), as FH2 NoPause does. `IsKeyDown` and `IsForeground` still tell the truth, so your keys don't fire while the player types elsewhere. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
 
 ### Methods
 

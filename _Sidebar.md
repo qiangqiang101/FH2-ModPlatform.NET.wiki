@@ -14,6 +14,8 @@
 - [Threads](Threads)
 - [Reloading and debugging](Reloading-and-debugging)
 - [Reading game memory safely](GameCode)
+- [Pop-ups, tips and message boxes](Pop-ups-tips-and-message-boxes)
+- [Translations](Translations)
 
 **The FH2 classes**
 - [Game](Game)
@@ -26,6 +28,9 @@
 - [Audio](Audio)
 - [ANNA](ANNA)
 - [Skills](Skills)
+- [Radio](Radio)
+- [Livery](Livery)
+- [GameDb](GameDb)
 - [DebugOverlay](DebugOverlay)
 - [Controller](Controller)
 - [GameInput](GameInput)

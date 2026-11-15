@@ -31,13 +31,22 @@ End Sub
 | `IsReady` (property, `bool`) | True once notifications can be shown (the game's code was checked). |
 
 ### Notes
-- Notifications show one at a time, about 5 seconds apart.
-- They only show while you're driving. One you send during a loading screen, a menu or an event's intro waits until you're on the road again; one that can't show within 2 minutes is dropped. (A teleport rebuilds the HUD, so "Teleported!" shows a few seconds after you land.)
-- Up to 8 notifications wait in line. If you add more, the oldest waiting one is dropped.
-- Any language shows, as long as the HUD's font for the game's language has the characters: Chinese text with the game in Chinese, say. (Before 0.10.0, anything outside ASCII showed as `?`.)
-- `platform.log` says when a notification shows, waits for the HUD, or is dropped (lines starting `UI.Notify:`).
+
+**With FH2 Mod Platform 2.9.0 or later** (*new in 0.12.0*), notifications are the platform's pop-ups:
+- One queue for every mod, spaced around the game's own notifications. They wait while you're in a menu, loading, in photo mode or a replay, and one that can't show within 2 minutes is dropped.
+- The title shows up to 28 characters, in capitals; the line under it up to 45. Longer text ends with `...`.
+- Up to 4 wait at once. For hosted mods and scripts that's all of them together, because they show under Platform.NET's name. A 5th drops the oldest waiting one.
+- The player decides whether they show: the **Pop-ups** row on Platform.NET's page (a NativeAOT mod gets the row on its own page), the platform's **Mod pop-ups** row, and the game's own Minor notifications option.
+- `platform.log` lists each one shown, with its text.
+
+**On older platforms**, the SDK shows them itself:
+- One at a time, about 5 seconds apart, only while you're driving. One sent during a loading screen, a menu or an event's intro waits until you're on the road again; one that can't show within 2 minutes is dropped. (A teleport rebuilds the HUD, so "Teleported!" shows a few seconds after you land.)
+- Up to 8 wait in line; more drops the oldest waiting one.
 - About 100 characters fit on a line. Longer text is cut and ends with `...`.
+- `platform.log` says when one shows, waits for the HUD, or is dropped (lines starting `UI.Notify:`).
 - On a game build the SDK doesn't support, nothing shows and `IsReady` stays false. `platform.log` says why.
+
+Either way, any language shows, as long as the HUD's font for the game's language has the characters: Chinese text with the game in Chinese, say. (Before 0.10.0, anything outside ASCII showed as `?`.)
 
 ## Hud
 
@@ -77,6 +86,7 @@ End Sub
 | `IsSpeedometerShown` (property, `bool`) | True while the speedometer is up: you're driving with the HUD showing. False in a menu, the garage, a car meet lobby, a race intro, a rewind or photo mode. |
 | `SetGaugeItem(int index, float x, float y)` (method) | Sets RPM gauge item `index` to `x` (its `XPos`) and `y` (its `YPos`), for the speedometer XAML to show. Items 16 to 20 are free for your own use. ⚠️ Not tested much in the game yet. |
 | `ClearGaugeItems()` (method) | Stops setting the gauge items. They keep their last values until the game sets them. |
+| `HideAll` (property, get/set, `bool`) | Hides all of the game's UI (the HUD, the map, menus) for screenshots or a cinematic camera. It comes back by itself when the pause menu opens, so the player is never stuck in a menu they can't see. *New in 0.12.0.* ⚠️ Not tested in the game yet. |
 
 ### Notes
 - `SetGaugeItem` takes an index from 0 to 20. Any other index throws `ArgumentOutOfRangeException`.
