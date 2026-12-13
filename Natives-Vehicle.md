@@ -172,17 +172,17 @@ Visible damage at `where` (a 16-byte aligned float4 in the car's own space). pre
 | Used by | Vehicle.ApplyDamage |
 | Tested in the game | not yet |
 
-## BODY_WORLD_POSITION
+## BODY_WORLD_MATRIX
 
 ```c
-ptr VEHICLE::BODY_WORLD_POSITION(CarBody* body, double* out4)
+ptr VEHICLE::BODY_WORLD_MATRIX(CarBody* body, double* out4)
 ```
 
-The car body's world position into out4 (4 doubles: x, y up, z, then 0; 32 bytes, 16-byte aligned). body = car+0x4C08. Returns out4. (Not a matrix: it's the body's vtable slot 0x278.)
+The car body's world position into out4 (4 doubles: x, y up, z, then 0; 32 bytes, 16-byte aligned). body = car+0x4C08. Returns out4. Despite the name (kept from 0.13.0), not a matrix: it's the body's vtable slot 0x278.
 
 | | |
 |---|---|
-| Hash | `0x161B0195` (`Natives.Vehicle.BodyWorldPosition`) |
+| Hash | `0x2FCD7554` (`Natives.Vehicle.BodyWorldMatrix`) |
 | Address | `game+0x12CD160` |
 | In the PDB | no name yet |
 | Thread | the game's (`Game.Tick`, `Game.Run`): checked |
