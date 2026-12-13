@@ -1,10 +1,9 @@
-0.12.0 is a preview. These are known so far. Found something else? [Open an issue](https://github.com/qiangqiang101/FH2-ModPlatform.NET/issues) with your `platform.log`.
+0.13.0 is a preview. These are known so far. Found something else? [Open an issue](https://github.com/qiangqiang101/FH2-ModPlatform.NET/issues) with your `platform.log`.
 
 ## Not tested much in the game yet
 
 These are built from what other mods found and checked against the game's code, but may not behave as described. Each is marked ⚠️ on its class page.
 
-- `Camera.Shake`
 - `Hud.SetGaugeItem`
 - `DebugOverlay`
 - `Game.Rewound` and `Game.CarRelocated`

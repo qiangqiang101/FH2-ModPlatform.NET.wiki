@@ -6,7 +6,7 @@ This page is for players. To write mods, install this first, then see [Your firs
 - **The [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64)**, for hosted mods and scripts. On that page, get **.NET Desktop Runtime** or **.NET Runtime**, Windows **x64**.
   NativeAOT mods (a single DLL in `fh2-mods\`) don't need it.
 
-The release zip already includes the [FH2 Mod Platform](https://github.com/Trinculo54/fh2-mod-platform) 2.8.0 (`DWrite.dll`).
+The release zip already includes the [FH2 Mod Platform](https://github.com/Trinculo54/fh2-mod-platform) 2.9.3 (`DWrite.dll`).
 
 ## Install
 

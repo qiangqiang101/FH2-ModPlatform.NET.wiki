@@ -54,6 +54,9 @@ End Sub
 | Member | What it does |
 |---|---|
 | `TeleportTo(Vector3 position)` | Puts your car on the road nearest `position`, facing along it, as the game's fast travel does: on the ground, stopped. Only X and Z need to be right. |
+| `DriveCar(int carId, int colour = 0)` → `bool` | Puts you in that car (a Data_Car id, as `CarCatalog` has them) where you are, as a bucket list challenge does: the screen fades, your car goes and that one comes. It isn't added to your garage and nothing is saved. The swap happens at free roam's next update; false for a car the game hasn't got. Go back to your own car before starting an event (events take the car you're in). Game thread only. *New in 0.13.0.* |
+| `DriveOwnCar()` → `bool` | Back in your own car (the garage's current one), the same way. Game thread only. *New in 0.13.0.* |
+| `ReloadCar()` → `bool` | Loads your car again where you are, with the game's car reload: after `Garage.SetCurrent` or `Garage.Give`, to drive the new current car straight away (they only change which car the game loads next). Any thread. *New in 0.13.0.* |
 
 ## Notes
 - `Player.Car` is null when you're not driving. Check for null (`Is Nothing` in VB) before using it.

@@ -22,6 +22,7 @@ Data the game hands you in a hook (its arguments, the object it's working on) is
 | `GameCode.ReadSingleSafe(nint address, int offset = 0)` | A `Single`, or 0. |
 | `GameCode.IsReadable(nint address, int size = 8)` | True if that much memory is there right now. |
 | `GameCode.ReadStdString(nint address)` | The text of one of the game's `std::string`s, or "" if it isn't readable. |
+| `ModPlatform.ReadGameFile(string mediaPath)` → `byte[]?` | A file of the game's as it shipped, under media, reading into zips: `"_library/Shaders.zip/carpaint.durango.vso"`. *New in 0.13.0.* |
 | `GameCode.NewStdString(string text)` → `nint` | A new `std::string` in the game's layout, for a game function that takes `const std::string*`. Never freed (the game may keep it): make one per name and keep it. *New in 0.12.0.* |
 
 ```csharp

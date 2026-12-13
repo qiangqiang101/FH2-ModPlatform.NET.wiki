@@ -33,7 +33,7 @@ End Sub
 
 | Member | What it does |
 |---|---|
-| `Shake` (property, `float`, get/set) | How hard the camera shakes. 0 is still, 1 is a good rumble (peaks at about half a degree), more for more. ⚠️ Not tested much in the game yet. |
+| `Shake` (property, `float`, get/set) | How hard the camera shakes. 0 is still, 1 is a good rumble (peaks at about half a degree), more for more. |
 | `IsReady` (property, `bool`) | True if the camera can be shaken (the game's code is as expected). |
 | `Kind` (property, `CameraKind`, get) | Which camera is showing the game: `Chase`, `ChaseNear`, `ChaseFar`, `Driver`, `Hood`, `Bumper`, `Free`, `Animated`, `Replay`, or `Unknown` (a menu, a cutscene). Game thread only. *New in 0.12.0.* |
 | `Position` (property, `Vector3?`, get) | Where the camera is, in world coordinates; null if it isn't known. Game thread only. *New in 0.12.0.* |

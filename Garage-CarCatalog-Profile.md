@@ -60,6 +60,7 @@ A car the game has. It's a record: `CarInfo(int Id, string ShortName, string Ful
 | `Id` (property, get, `int`) | The car's id, as `Vehicle.ModelId` and `Garage.Add` use it. |
 | `ShortName` (property, get, `string`) | The short name, for example "Chevy Camaro SS". |
 | `FullName` (property, get, `string`) | The full name, for example "Camaro SS Coupe". |
+| `Make` (property, get, `string`) | The manufacturer, for example "Chevrolet", from the game's database (`Data_Car.MakeID` in media\stripped\gamedbRC.slt, read with the SQLite that comes with Windows); "" if it couldn't be read. *New in 0.13.0.* |
 | `ToString()` → `string` | The short name and id, as "ShortName (Id)". |
 
 ## Garage

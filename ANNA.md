@@ -52,6 +52,8 @@ End Sub
 | `Route` (field, `MenuList`) | ANNA's Set Route To Nearest list. |
 | `List(string key)` (method, returns `MenuList`) | Any list in ANNA's menu, by its key: another mod's, a native mod's (see its author's docs), or one of hers. Your entries show once that list exists. If its mod isn't installed, they never show. |
 | `Items(string name)` (method, returns `MenuList`) | A list in ANNA's menu by what it's called: one of hers (`"Car"`, `"Car > Lights"`, `"Car > Doors"`, `"Set Route To Nearest"`) or one a .NET mod added (`"CarSpawner"`). Use `"A > B"` for a list inside a list. A key works too. |
+| `SetBlocked(string who, bool blocked)` → `bool` | Blocks ANNA (or allows it again) on behalf of `who`, your mod's name, for a mode where it'd be in the way: its menu closes and won't open, voice commands are ignored. It stays blocked while any mod blocks it. Needs FH2 ANNA 1.7 (interface version 7). Any thread. *New in 0.13.0.* |
+| `IsBlocked` (property, `bool`) | True while any mod blocks ANNA. *New in 0.13.0.* |
 
 ### ANNA.Lists
 

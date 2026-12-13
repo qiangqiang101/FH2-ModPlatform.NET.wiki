@@ -35,6 +35,8 @@ End Sub
 | `Changed` (event, `Action`) | The station, the song or the artist changed. |
 | `Next()` → `bool` | The next station, as the game's D-pad right does. |
 | `Previous()` → `bool` | The station before, as D-pad left does. |
+| `Stations` (property, get, `IReadOnlyList<string>`) | The radio's stations as the game lists them ("Horizon Pulse"... "Xbox Music" when it's there). Game thread only. *New in 0.13.0.* |
+| `SetStation(string station)` → `bool` | Tunes to a station by name, as the game's own scripts do. Game thread only. *New in 0.13.0.* |
 
 ## Notes
 - The station, song and artist come from the radio's banner on the HUD, which the game updates about every frame while you drive. They're "" until it has run once.

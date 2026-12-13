@@ -153,6 +153,7 @@ An element of the game's menus. Get one from `Menus.ActiveWindow` or `Menus.Focu
 | `TryGetBounds(UiElement root, out UiRect bounds)` (method, returns `bool`) | Where it's actually drawn, in `root`'s pixels: as laid out, then as the menus' tilt shows it. Use this one to find what's under the cursor. |
 | `==`, `!=`, `Equals(UiElement? other)` | Two `UiElement`s are equal when they're the same element. |
 | `ToString()` (method) | Its type name and address, for logs. |
+| `Heading` (property, `string?`) | The heading of the menu row this is (a pause-menu tile's title, a list row's), as the row shows it; null if it isn't such a row. UI thread only. *New in 0.13.0.* ⚠️ Not tested in the game yet. |
 
 ### `UiType` (enum)
 

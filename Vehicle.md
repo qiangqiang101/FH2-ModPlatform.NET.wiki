@@ -78,6 +78,9 @@ End Sub
 | `RedlineRpm` (property, get, `float`) | Where the red zone starts on the rev counter, in rpm. *New in 0.12.0.* |
 | `LimiterRpm` (property, get, `float`) | The rev limiter, in rpm. *New in 0.12.0.* |
 | `Boost` (property, get, `float`) | The turbo's boost, as the game keeps it (0 without a turbo or off boost). Its unit isn't known for sure. *New in 0.12.0.* |
+| `RaceLaps` (property, get, `double?`) | How far along a race route the car is, in laps (1 at the end of a sprint); null off a route. Game thread only. *New in 0.13.0.* |
+| `CrossedFinish` (property, get, `bool`) | True once the car's route tracker says it crossed the finish line. Game thread only. *New in 0.13.0.* |
+| `HeadlightBeamsInDaylight` (property, get/set, `bool`) | The headlights' beams and glows show by day too while the headlights are on (many cars' only show in the dark), as FH2 ANNA's autodrive does. Game thread only. *New in 0.13.0.* |
 | `MediaName` (property, get, `string`) | The car's name in the game's files ("ALF_8C_08"). Any thread. *New in 0.12.0.* |
 | `ExhaustFlames` (property, get/set, `bool`) | Flames out of the exhausts, a burst every 40 ms, until you set it back to false (or the car leaves the world). The game's own backfire effect, from the car's real exhaust tips. Works on any car. On cars other than yours: ⚠️ Not tested much in the game yet. |
 | `Handle` (property, get, `nint`) | The game's own handle for the car, for advanced code of your own. |
@@ -97,6 +100,7 @@ End Sub
 | `HasPart(CarPart part)` → `bool` | True if the car has `part` to animate (a roof, pop-up lights...). *New in 0.12.0.* |
 | `OpenPart(CarPart part)`, `ClosePart(CarPart part)`, `TogglePart(CarPart part)` → `bool` | Opens, closes or toggles `part`. False if the car hasn't got it. *New in 0.12.0.* |
 | `Vehicle.FromHandle(nint handle)` → `Vehicle?` (static) | The car at `handle` (a ForzaCar* your own hook got), or null if it isn't a car in the world now. *New in 0.12.0.* |
+| `ApplyDamage(Vector3 localPoint, float strength = 8)` → `bool` | Dents the car at a spot in its own space (x across, y up, z along: about (0, 0.45, 2) is the front), as a crash there would; a real crash's first contact is about 14.4. Only what you see, not the handling. Game thread only. *New in 0.13.0.* |
 
 ## VehicleKind
 

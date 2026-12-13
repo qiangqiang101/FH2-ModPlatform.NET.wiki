@@ -94,7 +94,7 @@ AddPage(new PageOptions("Saves", "Saves")
 |---|---|
 | `ShowMessageBox(MessageBoxOptions box)` → `bool` | Shows it. Only from a callback of one of your pages, settings or title entries; false anywhere else. |
 
-`MessageBoxOptions`: `Key`, `Title` (30 characters), `Choices` (1 to 99; the safe one first, no Back of your own), `Message` (200 characters, wrapped), `Focus` (the choice the focus starts on), `Chosen` (gets the choice from 0, or `MessageBoxOptions.Back`, on the game's UI thread; it may never be called if the player leaves another way).
+`MessageBoxOptions`: `Key`, `Title` (30 characters), `Choices` (1 to 99; the safe one first, no Back of your own), `Message` (200 characters, wrapped), `Focus` (the choice the focus starts on), `NoBack` (no Back item, for a box that only says something with one choice "OK"; B still closes it; platform 2.9.3, *new in 0.13.0*; ⚠️ not tested in the game yet), `Chosen` (gets the choice from 0, or `MessageBoxOptions.Back`, on the game's UI thread; it may never be called if the player leaves another way).
 
 One box at a time, and nothing is queued.
 

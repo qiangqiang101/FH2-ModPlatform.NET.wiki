@@ -30,6 +30,8 @@ protected override void OnInit()
 | `RemoveQueryRewriter(Func<string, string?> rewriter)` | Stops it. |
 | `AddStringAnswer(Func<int, int, string?> answer)` | Gets the table (as the game numbers it while it runs) and the key of a string the game looked up and found nothing for, and gives back the text, or null. |
 | `RemoveStringAnswer(Func<int, int, string?> answer)` | Stops it. |
+| `AddMenuQueryRewriter(Func<string, string?> rewriter)` | The same, for the SQL a menu page's list is made from (the upgrade shop's part types, say): those don't go through the database's query. *New in 0.13.0.* ⚠️ Not tested in the game yet. |
+| `RemoveMenuQueryRewriter(Func<string, string?> rewriter)` | Stops it. *New in 0.13.0.* ⚠️ Not tested in the game yet. |
 
 ## Notes
 - Every query goes through your rewriter, often many a frame in the garage. Keep it fast, and give back null for the ones you leave alone.

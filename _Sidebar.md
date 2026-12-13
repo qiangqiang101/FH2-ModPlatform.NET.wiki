@@ -14,8 +14,11 @@
 - [Threads](Threads)
 - [Reloading and debugging](Reloading-and-debugging)
 - [Reading game memory safely](GameCode)
+- [Natives: calling the game's functions](Natives)
+- [Game functions (named, from the PDB)](Game-functions)
 - [Pop-ups, tips and message boxes](Pop-ups-tips-and-message-boxes)
 - [Translations](Translations)
+- [Page texts, the map and fast travel](Page-texts-map-and-fast-travel)
 
 **The FH2 classes**
 - [Game](Game)
@@ -28,7 +31,9 @@
 - [Audio](Audio)
 - [ANNA](ANNA)
 - [Skills](Skills)
+- [Race](Race)
 - [Radio](Radio)
+- [GameObjects](GameObjects)
 - [Livery](Livery)
 - [GameDb](GameDb)
 - [DebugOverlay](DebugOverlay)
