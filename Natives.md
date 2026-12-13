@@ -1,6 +1,6 @@
 # Natives
 
-The game's own functions, callable from your mod the way ScriptHookVDotNet's `Function.Call` calls GTA V's natives. Each native here has its arguments known from code of the SDK's that uses it.
+The game's own functions, callable from your mod by hash (`GameCode.Call`). Each native here has its arguments known from code of the SDK's that uses it.
 
 *New in 0.13.0.* This page and the namespace pages are made from the SDK's native table, `natives/natives.json`.
 
@@ -52,13 +52,13 @@ A `std::string*` argument: `GameCode.NewStdString("text")`.
 | [TRAFFIC](Natives-Traffic) | DESPAWN_TRAFFIC, DESPAWN_FESTIVAL, RESPAWN |
 | [TRAVEL](Natives-Travel) | GET_FAST_TRAVEL_MODULE, DEBUG_FAST_TRAVEL, SET_STREAMING_FOCUS |
 | [UI](Natives-Ui) | WINDOW_MANAGER, FOCUSED_ELEMENT, IS_TYPE_OF, FIND_PROPERTY, RAISE_PROPERTY_CHANGED |
-| [VEHICLE](Natives-Vehicle) | SET_HEADLIGHTS, SET_HEADLIGHTS_BY_DRIVER, SET_HAZARDS, SET_LEFT_INDICATOR, SET_RIGHT_INDICATOR, SET_AI_DRIVER, SEND_ANIMATION_EVENT, ANIMATION_GRAPH_SET_DETAIL, CLEAR_DAMAGE_TOTALS, PRESENTATION_APPLY_DAMAGE, BODY_WORLD_MATRIX |
+| [VEHICLE](Natives-Vehicle) | SET_HEADLIGHTS, SET_HEADLIGHTS_BY_DRIVER, SET_HAZARDS, SET_LEFT_INDICATOR, SET_RIGHT_INDICATOR, SET_AI_DRIVER, SEND_ANIMATION_EVENT, ANIMATION_GRAPH_SET_DETAIL, CLEAR_DAMAGE_TOTALS, PRESENTATION_APPLY_DAMAGE, BODY_WORLD_POSITION |
 | [WEATHER](Natives-Weather) | MANAGER_OF, FIND_PRESET, SET_CONTROL, RELEASE |
 | [WORLD](Natives-World) | CLEAR_REWIND, LOCK_WEAK_WORLD |
 
 ## Hashes
 
-A native's hash is the Jenkins one-at-a-time hash of its name in lower case, as GTA's: `GameCode.Hash("GARAGE::IS_FULL")`. Each is on its namespace's page.
+A native's hash is the Jenkins one-at-a-time hash of its name in lower case: `GameCode.Hash("GARAGE::IS_FULL")`. Each is on its namespace's page.
 
 ## Adding one
 
