@@ -19,6 +19,7 @@
 - [Pop-ups, tips and message boxes](Pop-ups-tips-and-message-boxes)
 - [Translations](Translations)
 - [Page texts, the map and fast travel](Page-texts-map-and-fast-travel)
+- [Fast & Furious](Fast-and-Furious)
 
 **The FH2 classes**
 - [Game](Game)

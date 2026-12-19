@@ -6,7 +6,7 @@ AddHandler Game.Tick, Sub() If Player.Car?.SpeedKmh > 300 Then UI.Notify("Slow d
 If World.Waypoint IsNot Nothing Then Player.TeleportTo(World.Waypoint.Value)
 ```
 
-> **0.13.0 is a preview.** The API can still change before 1.0, and some classes haven't been tested much in the game yet. See [Known issues](Known-issues).
+> **0.14.0 is a preview.** The API can still change before 1.0, and some classes haven't been tested much in the game yet. See [Known issues](Known-issues).
 
 ## Where to start
 
@@ -22,6 +22,7 @@ If World.Waypoint IsNot Nothing Then Player.TeleportTo(World.Waypoint.Value)
 
 - **The platform API in .NET:** game text, title-screen entries, files, the game database, settings, pages, hotkeys, commands, hooks and patches.
 - **The `FH2` classes:** your car and every other car, the world, the HUD, sounds, the controller, menus, the mouse and keyboard, and FH2 ANNA's menu.
+- **Forza Horizon 2 Presents Fast & Furious too:** the same mods run in the standalone, from its own folders. See [Fast & Furious](Fast-and-Furious).
 - **Two ways to ship:** *hosted* (rebuild and reload while the game runs) or *NativeAOT* (one DLL, like any C++ mod). See [Hosted or NativeAOT?](Hosted-or-NativeAOT).
 - **Scripts:** drop a `.cs` or `.vb` file in a folder and it runs. See [Scripts](Scripts).
 - **A console** (`~` in game): the log as it's written, and a prompt for every mod's commands.
